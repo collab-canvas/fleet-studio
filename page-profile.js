@@ -1,0 +1,12 @@
+(async function () {
+  const esc = FS.esc; await FS.boot(''); const app = document.getElementById('app'); const name = location.pathname.split('/')[2];
+  let p; try { p = (await FS.api(`/api/users/${encodeURIComponent(name)}`)).profile; } catch (e) { app.innerHTML = `<div class="wrap page center"><h1>Profile not found</h1><a class="btn" href="/community">Community</a></div>`; return; }
+  if (p.private) { app.innerHTML = `<div class="wrap page center"><h1>@${esc(p.username)}</h1><p class="muted">This profile is private.</p></div>`; return; }
+  document.title = `${p.displayName || p.username} · FleetStudio`;
+  const tile = (x) => `<div class="tile"><div class="meta"><b>${esc(x.name)}</b><span class="small muted">${esc(x.category)}</span></div></div>`;
+  app.innerHTML = `<div class="wrap page"><div class="row" style="gap:20px;margin-bottom:28px">${p.avatar ? `<img class="avatar" style="width:84px;height:84px" src="${esc(p.avatar)}" referrerpolicy="no-referrer" alt="">` : '<span class="avatar" style="width:84px;height:84px"></span>'}<div><h1 style="margin:0">${esc(p.displayName || p.username)}</h1><div class="muted">@${esc(p.username)} · joined ${FS.fmtDate(p.joinedAt)}</div><div class="row gap-s" style="margin-top:8px">${p.identities.map((i) => `<span class="badge">${i.provider === 'discord' ? 'Discord' : 'Roblox'}: ${esc(i.displayName || i.username)}</span>`).join('')}</div></div>${p.isSelf ? '<a class="btn" style="margin-left:auto" href="/account">Edit</a>' : ''}</div>
+    ${p.bio ? `<p style="max-width:640px">${esc(p.bio)}</p>` : ''}
+    <div class="tabs"><button data-t="d" class="active">Published liveries (${p.designs.length})</button><button data-t="f">Favourites (${p.favouriteDesigns.length})</button><button data-t="p">Presets (${p.presets.length})</button></div><div id="pb"></div></div>`;
+  const draw = (t) => { const el = document.getElementById('pb'); const list = t === 'd' ? p.designs : t === 'f' ? p.favouriteDesigns : null; el.innerHTML = list ? (list.length ? `<div class="grid">${list.map(FS.designTile).join('')}</div>` : '<div class="empty">Nothing here yet.</div>') : (p.presets.length ? `<div class="grid sm">${p.presets.map(tile).join('')}</div>` : '<div class="empty">No public presets.</div>'); };
+  document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => { document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b)); draw(b.dataset.t); }); draw('d');
+})();

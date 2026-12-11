@@ -1,0 +1,19 @@
+{
+  "name": "fleetstudio",
+  "version": "1.0.0",
+  "description": "FleetStudio - Your fleet. Your design. A free ER:LC vehicle livery design platform.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "migrate": "node --disable-warning=ExperimentalWarning migrate.js",
+    "test": "node --disable-warning=ExperimentalWarning --test api.test.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.4"
+  }
+}

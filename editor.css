@@ -1,0 +1,145 @@
+/* ==========================================================================
+   FleetStudio editor layout (theme-aware; colours come from the variables in app.css)
+   ========================================================================== */
+body.ed{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-left:0}
+.ed-top{height:58px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.ed-top .logo svg{width:32px;height:32px}
+.name-in{width:250px;background:transparent!important;border-color:transparent!important;font-weight:700;font-size:1rem;box-shadow:none!important}
+.name-in:hover,.name-in:focus{border-color:var(--line2)!important;background:var(--bg2)!important}
+.sep{width:1px;height:24px;background:var(--line);margin:0 6px}
+.ed-top .btn{box-shadow:none}
+.ed-top .btn.primary{box-shadow:0 4px 14px var(--teal-ring)}
+.ed-body{flex:1;display:grid;grid-template-columns:344px 1fr 312px;min-height:0}
+.ed-left{display:flex;background:var(--panel);border-right:1px solid var(--line);min-height:0}
+.ed-rail{width:70px;flex:none;border-right:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:auto;background:var(--side)}
+.rail-btn{width:58px;padding:10px 0 8px;background:none;border:none;color:var(--muted);cursor:pointer;border-radius:13px;font-size:.66rem;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;transition:.15s;position:relative}
+.rail-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail-btn:hover{color:var(--text);background:var(--panel2)}
+.rail-btn.active{color:var(--link);background:var(--teal-soft)}
+.rail-btn.active:before{content:"";position:absolute;left:-6px;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--teal)}
+.ed-panel{flex:1;overflow:auto;padding:18px;min-width:0}
+.ed-panel h3{font-size:.98rem;margin-bottom:12px}
+.ed-center{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--stage-b)}
+.section-tabs{display:flex;gap:6px;padding:12px 14px 0;overflow-x:auto;flex:none;scrollbar-width:thin}
+.section-tabs button{padding:8px 15px;border-radius:11px 11px 0 0;border:1px solid var(--line);border-bottom:none;background:var(--panel);color:var(--muted);cursor:pointer;font-weight:700;font-size:.85rem;white-space:nowrap;transition:.15s}
+.section-tabs button:hover{color:var(--text)}
+.section-tabs button.active{background:var(--stage-b);color:var(--link);border-color:var(--teal)}
+.section-tabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-left:6px}
+.stage{flex:1;overflow:auto;position:relative;background:
+  linear-gradient(45deg,var(--stage-a) 25%,transparent 25%,transparent 75%,var(--stage-a) 75%),linear-gradient(45deg,var(--stage-a) 25%,var(--stage-b) 25%,var(--stage-b) 75%,var(--stage-a) 75%);background-size:24px 24px;background-position:0 0,12px 12px;border-top:1px solid var(--line)}
+.stage.panning{cursor:grab}
+.canvas-host{margin:40px auto;width:max-content;box-shadow:0 0 0 1px var(--canvas-edge),var(--shadow);background:
+  linear-gradient(45deg,#cfd4dc 25%,transparent 25%,transparent 75%,#cfd4dc 75%),linear-gradient(45deg,#cfd4dc 25%,#e8ebf0 25%,#e8ebf0 75%,#cfd4dc 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.ed-status{flex:none;display:flex;padding:7px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.ed-right{background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-height:0;padding:14px 18px}
+.ed-right .tabs{margin-bottom:16px}.ed-right .tabs button{padding:8px 10px}
+.prop-group{margin-bottom:20px}
+.prop-group>b{display:block;font-size:.69rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:8px;font-weight:800}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fields label{font-size:.7rem;color:var(--muted);display:block;margin-bottom:2px;font-weight:600}
+.fields input,.fields select{padding:6px 9px;font-size:.85rem}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:27px;height:27px;border-radius:8px;border:1px solid var(--line2);cursor:pointer;padding:0;transition:transform .12s}
+.sw:hover{transform:scale(1.14);border-color:var(--teal)}
+.layer{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;margin-bottom:5px;background:var(--panel2);cursor:pointer;font-size:.85rem;transition:.12s}
+.layer:hover{border-color:var(--line2)}
+.layer.sel{border-color:var(--teal);background:var(--teal-soft)}
+.layer .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer button{background:none;border:none;color:var(--muted);cursor:pointer;padding:2px 5px;border-radius:6px}
+.layer button:hover{color:var(--text);background:var(--panel3)}
+.layer .pv{width:22px;height:22px;border-radius:6px;border:1px solid var(--line2);flex:none}
+.layer.drag-over{border-top:2px solid var(--teal)}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lib-item{aspect-ratio:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;font-size:.7rem;color:var(--muted);text-align:center;padding:3px;transition:.12s}
+.lib-item:hover{border-color:var(--teal);transform:translateY(-1px)}
+.lib-item img,.lib-item svg{max-width:100%;max-height:100%}
+.lib-item .x{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.65);border:none;color:#fff;border-radius:6px;display:none;cursor:pointer;font-size:.7rem}
+.lib-item:hover .x{display:block}
+.list-item{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:8px;cursor:pointer;transition:.12s}
+.list-item:hover{border-color:var(--teal)}
+.list-item .sq{width:56px;height:38px;border-radius:8px;background:var(--bg2);overflow:hidden;flex:none}
+.list-item .sq img{width:100%;height:100%;object-fit:contain}
+.preview-pane canvas,.preview-pane img{width:100%;border-radius:10px;background:var(--stage-b);border:1px solid var(--line)}
+.preview-tile{margin-bottom:10px;cursor:pointer}
+.preview-tile small{display:block;color:var(--muted);margin-bottom:3px;font-weight:600}
+.dropzone{border:2px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+.dropzone.over,.dropzone:hover{border-color:var(--teal);color:var(--text);background:var(--teal-soft)}
+.ctx{position:fixed;z-index:300;background:var(--panel);border:1px solid var(--line2);border-radius:13px;padding:5px;box-shadow:var(--shadow);min-width:170px}
+.ctx button{display:block;width:100%;text-align:left;background:none;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--text);font-weight:600}
+.ctx button:hover{background:var(--panel3)}
+.ctx hr{border:none;border-top:1px solid var(--line);margin:4px 0}
+.three-host{width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:var(--stage-b);border:1px solid var(--line)}
+.three-host canvas{display:block;width:100%!important;height:100%!important}
+@media(max-width:1000px){.ed-body{grid-template-columns:296px 1fr}.ed-right{display:none}.name-in{width:160px}}
+@media(max-width:700px){.ed-body{grid-template-columns:1fr}.ed-left{display:none}.ed-top{overflow-x:auto}}
+#save-state{white-space:nowrap}
+.ed-panel .btn{white-space:normal;text-align:center;line-height:1.3}
+
+/* ==========================================================================
+   Editor polish: canvas backdrops, readable template thumbnails, icon buttons
+   ========================================================================== */
+.canvas-host[data-bg="dark"]{background:#1b2430}
+.canvas-host[data-bg="light"]{background:#ffffff}
+.canvas-host{transition:background-color .2s}
+
+.list-item .sq{width:72px;height:46px;border-radius:9px;background:#1b2430;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.list-item .sq img{padding:3px}
+.list-item.sel{background:var(--teal-soft)}
+.list-item b{display:block;line-height:1.25}
+
+.layer button{display:inline-flex;align-items:center;justify-content:center;padding:4px 6px}
+.btn.icon .ic{margin:0}
+.btn.sm .ic{vertical-align:middle}
+.ed-top .btn.sm{white-space:nowrap}
+.section-tabs button{transition:color .15s,background .15s,border-color .15s}
+.section-tabs button:hover{background:var(--panel2)}
+.rail-btn{transition:background .15s,color .15s}
+.lib-item .x{display:inline-flex;align-items:center;justify-content:center}
+
+/* ==========================================================================
+   Editor motion
+   ========================================================================== */
+@keyframes ed-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ed-canvas{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes ed-row{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+/* left panel content swaps in when the tab changes */
+.ed-panel>*{animation:ed-in .35s var(--out) both}
+.ed-panel>*:nth-child(2){animation-delay:.04s}.ed-panel>*:nth-child(3){animation-delay:.08s}.ed-panel>*:nth-child(4){animation-delay:.12s}.ed-panel>*:nth-child(n+5){animation-delay:.16s}
+#right-body>*{animation:ed-in .3s var(--out) both}
+#right-body>*:nth-child(2){animation-delay:.03s}#right-body>*:nth-child(3){animation-delay:.06s}#right-body>*:nth-child(n+4){animation-delay:.09s}
+
+/* canvas fades in when you change section */
+.canvas-host.sec-in{animation:ed-canvas .4s var(--out) both}
+
+/* rail */
+.rail-btn svg{transition:transform .3s var(--spring)}
+.rail-btn:hover svg{transform:translateY(-2px) scale(1.1)}
+.rail-btn.active svg{transform:scale(1.08)}
+.rail-btn.active:before{animation:fs-fade .3s both}
+
+/* lists */
+.list-item{transition:transform .2s var(--out),border-color .15s,background .15s,box-shadow .2s}
+.list-item:hover{transform:translateX(3px);box-shadow:var(--shadow-sm)}
+.layer{animation:ed-row .25s var(--out) both}
+.layer:hover{transform:translateX(2px)}
+.section-tabs button.active{animation:fs-pop .3s var(--spring)}
+.prop-group{transition:opacity .2s}
+
+/* toolbar feedback */
+#b-guides.active,#b-grid.active{animation:fs-pulse-ring .6s var(--out)}
+.save-pulse{animation:fs-pulse-ring .8s var(--out)}
+.swatches .sw{transition:transform .15s var(--spring),box-shadow .15s}
+.swatches .sw:hover{transform:scale(1.18);box-shadow:var(--shadow-sm)}
+.tool-btn{transition:transform .18s var(--spring),background .15s,border-color .15s}
+.tool-btn:hover{transform:translateY(-2px)}
+.tool-btn:active{transform:scale(.95)}
+
+/* ---- Tools panel ---- */
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tool-grid.six{grid-template-columns:repeat(6,1fr)}
+.tool-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;font-size:.74rem;line-height:1.2;text-align:center}
+.tool-btn.icon{flex-direction:row;width:auto;height:auto;padding:8px}
+.tool-btn:disabled{opacity:.38}
+.fx-shadow.off .fields{opacity:.45;pointer-events:none}
+#b-grid.active{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
